@@ -64,7 +64,15 @@ t('1차 버전 저장 데이터 이전', () => {
   assert.strictEqual(m.product, '톨루엔'); assert.strictEqual(m.process, '도장 부스'); assert.strictEqual(m.rev_date, '2025-01-20');
   assert.deepStrictEqual(m.components, [{ name: '톨루엔', cas: '108-88-3', content: '' }]); assert(m.note.includes('가상상사'));
 });
-t('관리번호 자동 부여', () => { assert.strictEqual(C.nextCode([{ code: 'ICSC-007' }, { code: 'ICSC-012' }]), 'ICSC-013'); });
+t('출력물 사내 제품 정보 한 줄 (제품명·제조사·ERP 번호·사용처)', () => {
+  const html = R.buildChemi({ product: '가상 IPA', manufacturer: '가상화학', code: 'ERP-12345', process: '부설연구소', purpose: '세정', components: [{ cas: '67-63-0' }] }, 'worker', {});
+  assert(/class="prodline"/.test(html));
+  ['가상 IPA', '가상화학', 'ERP-12345', '부설연구소(세정)'].forEach(x => assert(html.includes(x), x));
+});
+t('새 제품은 ERP 번호를 자동으로 만들지 않음', () => {
+  const { records } = I.importRegisters([], [{ name: 's', rows: [['No.', '제품명', '모델명(품번)', 'DOE'], [1, '가상품', 'ZZ-1', '2027-01-01']] }]);
+  assert.strictEqual(records[0].code, '');
+});
 t('CSV: BOM, 회사 대장 열, 수식 차단', () => {
   const csv = C.toCsv([{ product: 'A, "B"', note: '=SUM(1)', legal: { mgmt: true } }], '2026-12-02', cfg);
   assert(csv.startsWith('﻿')); assert(csv.includes('관리대상')); assert(csv.includes('"A, ""B"""')); assert(csv.includes("'=SUM(1)"));

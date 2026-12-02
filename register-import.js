@@ -132,7 +132,6 @@
           rep.msdsUpdated++;
         } else {
           p.id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-          if (!p.code) p.code = C.nextCode(records);
           records.push(p); rep.msdsAdded++;
         }
       });
@@ -152,7 +151,7 @@
         var f = findProduct(records, g), r = f.hit;
         if (!r) {
           r = {
-            id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), code: C.nextCode(records),
+            id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), code: '',
             product: [g.category, g.model && g.model !== g.category ? g.model : ''].filter(Boolean).join(' '),
             category: g.category, model: g.model, manufacturer: g.manufacturer, components: [], lots: [], legal: {}, ppe_flags: {},
             note: '시유효성 자재 관리대장에서 등록 — MSDS 확보·입력 필요'

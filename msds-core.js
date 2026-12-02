@@ -158,13 +158,6 @@
     return r;
   }
 
-  function nextCode(records, prefix) {
-    prefix = prefix || 'ICSC-';
-    var max = 0;
-    records.forEach(function (r) { var m = String(r.code || '').match(/(\d+)\s*$/); if (m && String(r.code).indexOf(prefix) === 0) max = Math.max(max, +m[1]); });
-    return prefix + ('00' + (max + 1)).slice(-3);
-  }
-
   // ---- 입력 검증 ----
   function validateRecord(r) {
     var errors = [];
@@ -190,7 +183,7 @@
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function toCsv(records, today, cfg) {
-    var head = ['관리번호', '사용처(공정)', '사용용도', '제품명', '품목 구분', '모델명(품번)', '제조사', '제.개정 일자', '제.개정 주요내용',
+    var head = ['관리번호(ERP)', '사용처(공정)', '사용용도', '제품명', '품목 구분', '모델명(품번)', '제조사', '제.개정 일자', '제.개정 주요내용',
       '화학물질명', 'CAS번호', '함유량', '단위', '수량', '사용빈도']
       .concat(LEGAL.map(function (x) { return x[1]; }), PPE.map(function (x) { return x[1]; }),
         ['폐기물 분류', '최신본 확인일', 'MSDS 확인 기한', '유효기간 상태', '사용 중 입고분', '입고분 상세', '비고']);
@@ -228,7 +221,7 @@
     norm: norm, compact: compact, validCas: validCas, validUn: validUn, unNumber: unNumber, casList: casList, search: search,
     parseDate: parseDate, addDays: addDays, daysBetween: daysBetween, toIsoDate: toIsoDate,
     dueStatus: dueStatus, lotStatus: lotStatus, shelfStatus: shelfStatus, msdsMissing: msdsMissing, summarize: summarize,
-    flagsFromKosha: flagsFromKosha, migrate: migrate, nextCode: nextCode,
+    flagsFromKosha: flagsFromKosha, migrate: migrate,
     validateRecord: validateRecord, toCsv: toCsv, parseBackup: parseBackup
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

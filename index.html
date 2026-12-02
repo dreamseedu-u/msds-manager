@@ -75,6 +75,8 @@ details.chemi-in .form{margin-top:4px}
 .ch-top .aud{grid-row:2;font-weight:700;font-size:9pt;color:#1E3A5F}
 .ch-top .ttl{grid-column:2;grid-row:1/3;text-align:right;color:#fff}
 .ch-top h1{margin:0;font-size:22pt;letter-spacing:1px;line-height:1.15}.ch-top .ttl p{margin:0;color:#c9d8ee;font-size:9.5pt;font-weight:700}
+.chemi .prodline{margin:1.6mm 1mm 0;padding:1mm 2.5mm;background:#eef2f8;border-radius:1.5mm;font-size:8.6pt;color:#1E3A5F;text-align:center}
+.chemi .prodline b{font-weight:700;margin-right:.6mm}.chemi .prodline .sep{margin:0 2mm;color:#8a9ab0}
 .chemi .summary{margin:2mm 1mm 0;font-size:10pt;font-weight:700;text-align:center;line-height:1.45}
 .chemi .must{margin:1mm 0 1.2mm;text-align:center;color:#1f57a8;font-weight:700;font-size:8.5pt}
 .cs{margin-top:1.6mm}
@@ -118,7 +120,7 @@ details.chemi-in .form{margin-top:4px}
 <body>
 <header>
   <div><h1>MSDS 관리대장 <small>INCERA 안전보건 · 시유효성 자재 통합</small></h1></div>
-  <span><span class="mode" id="modeLabel">로컬 저장 모드</span> <span class="mode">버전 20261202-3</span></span>
+  <span><span class="mode" id="modeLabel">로컬 저장 모드</span> <span class="mode">버전 20261202-4</span></span>
 </header>
 
 <main>
@@ -127,9 +129,9 @@ details.chemi-in .form{margin-top:4px}
   <div class="panel">
     <div class="toolbar">
       <select id="field" aria-label="검색 항목">
-        <option value="all">전체</option><option value="name">제품·성분명</option><option value="cas_no">CAS 번호</option><option value="code">관리번호</option>
+        <option value="all">전체</option><option value="name">제품·성분명</option><option value="cas_no">CAS 번호</option><option value="code">관리번호(ERP)</option>
       </select>
-      <input id="q" placeholder="제품명, 성분명, CAS(67-64-1), ICSC-001" aria-label="검색어">
+      <input id="q" placeholder="제품명, 성분명, CAS(67-64-1), ERP 번호" aria-label="검색어">
       <button class="btn primary" id="searchBtn">조회</button>
       <button class="btn" id="clearBtn">초기화</button>
       <button class="btn danger" id="delSelBtn" disabled>선택 삭제</button>
@@ -144,7 +146,7 @@ details.chemi-in .form{margin-top:4px}
     </div>
     <p class="err" id="searchErr"></p>
     <div class="wrap"><table>
-      <thead><tr><th style="width:34px"><input type="checkbox" id="selAll" title="보이는 목록 전체 선택"></th><th>상태</th><th>관리번호</th><th>제품명</th><th>사용처 / 용도</th><th>구성성분 (CAS)</th><th>물질종류</th><th>보호구</th><th>유효기간 (사용 중)</th><th>MSDS 제·개정 / 확인 기한</th><th>공단 양식 출력</th></tr></thead>
+      <thead><tr><th style="width:34px"><input type="checkbox" id="selAll" title="보이는 목록 전체 선택"></th><th>상태</th><th>관리번호(ERP)</th><th>제품명</th><th>사용처 / 용도</th><th>구성성분 (CAS)</th><th>물질종류</th><th>보호구</th><th>유효기간 (사용 중)</th><th>MSDS 제·개정 / 확인 기한</th><th>공단 양식 출력</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="hint">데이터는 이 PC의 브라우저에만 저장됩니다. 브라우저 기록 삭제 시 지워질 수 있으니 <b>백업</b>을 주기적으로 받아 두세요.</p>
@@ -159,7 +161,7 @@ details.chemi-in .form{margin-top:4px}
       <div class="hidden" id="importNote"></div>
       <form class="form" id="form" autocomplete="off">
         <div class="full sect">기본 정보 <span class="hint">MSDS 관리대장 · 시유효성 자재 관리대장 공통</span></div>
-        <div><label>관리번호</label><input name="code" placeholder="ICSC-001"></div>
+        <div><label>관리번호(ERP)</label><input name="code" placeholder="ERP 번호"></div>
         <div class="c2"><label>제품명 <em>*</em></label><input name="product"></div>
         <div><label>품목 구분</label><input name="category" placeholder="경화제, IPA, 세척제"></div>
         <div><label>모델명(품번)</label><input name="model"></div>
@@ -237,15 +239,15 @@ window.onerror = function(msg, src, line){
   if (n){ n.className = 'notice err-box'; n.innerHTML = '<b>프로그램을 불러오는 중 오류가 났습니다.</b> 키보드의 <b>Ctrl + F5</b>(맥: Cmd + Shift + R)로 새로고침해 주세요. 계속되면 이 문구를 캡처해 알려 주세요.<br><span class="hint">' + String(msg).replace(/[<>&]/g, '') + ' (' + String(src || '').split('/').pop() + ':' + line + ')</span>'; }
 };
 </script>
-<script src="msds-core.js?v=20261202-3"></script>
-<script src="chemi-report.js?v=20261202-3"></script>
-<script src="register-import.js?v=20261202-3"></script>
-<script src="lib/pdf.min.js?v=20261202-3"></script>
-<script src="lib/pdf.worker.min.js?v=20261202-3"></script>
-<script src="lib/xlsx.full.min.js?v=20261202-3"></script>
-<script src="chemi-pdf.js?v=20261202-3"></script>
-<script src="sample-data.js?v=20261202-3"></script>
-<script src="config.example.js?v=20261202-3"></script>
+<script src="msds-core.js?v=20261202-4"></script>
+<script src="chemi-report.js?v=20261202-4"></script>
+<script src="register-import.js?v=20261202-4"></script>
+<script src="lib/pdf.min.js?v=20261202-4"></script>
+<script src="lib/pdf.worker.min.js?v=20261202-4"></script>
+<script src="lib/xlsx.full.min.js?v=20261202-4"></script>
+<script src="chemi-pdf.js?v=20261202-4"></script>
+<script src="sample-data.js?v=20261202-4"></script>
+<script src="config.example.js?v=20261202-4"></script>
 <script>
 // config.js 가 있으면 그 값으로 덮어씀 (없으면 견본 기본값 사용)
 document.write('<script src="config.js" onerror="void 0"><\/script>');
@@ -353,7 +355,7 @@ function lotRow(l){
 
 function openForm(id, preset, note){
   editingId = id || null;
-  var r = preset || (id ? byId(id) : null) || { code: C.nextCode(records), components: [{}], lots: [] };
+  var r = preset || (id ? byId(id) : null) || { code: '', components: [{}], lots: [] };
   formBase = clone(r);
   var f = $('form');
   SIMPLE.forEach(function(k){ if (f.elements[k]) f.elements[k].value = r[k] || ''; });
@@ -413,7 +415,7 @@ function readForm(){
 function submitForm(){
   var data = readForm();
   var errs = C.validateRecord(data);
-  if (data.code && records.some(function(r){ return r.code === data.code && r.id !== editingId; })) errs.push('관리번호 ' + data.code + '가 이미 있습니다.');
+  if (data.code && records.some(function(r){ return r.code === data.code && r.id !== editingId; })) errs.push('관리번호(ERP) ' + data.code + '가 이미 있습니다.');
   if (errs.length){ $('formErr').innerHTML = errs.map(esc).join('<br>'); $('modal').querySelector('.body').scrollTop = 0; return; }
   if (editingId){
     var i = records.findIndex(function(x){ return x.id === editingId; });
@@ -469,12 +471,12 @@ async function importPdfs(files){
   var cas = C.norm(parsed.cas_no);
   var hits = records.filter(function(r){ return C.casList(r).indexOf(cas) >= 0; });
   var existing = hits[0];
-  var rec = ChemiPdf.mergeRecord(existing ? clone(existing) : { code: C.nextCode(records), product: parsed.name_kr, components: [{ name: parsed.name_kr, cas: parsed.cas_no, content: '' }], lots: [] }, parsed);
+  var rec = ChemiPdf.mergeRecord(existing ? clone(existing) : { code: '', product: parsed.name_kr, components: [{ name: parsed.name_kr, cas: parsed.cas_no, content: '' }], lots: [] }, parsed);
   var flags = C.flagsFromKosha(rec); rec.legal = flags.legal; rec.ppe_flags = flags.ppe_flags;
   var label = { worker: '근로자용', admin: '관리자용' };
   var note = '<b>공단 PDF에서 읽은 내용입니다 (' + modes.map(function(m){ return label[m]; }).join(' + ') + ').</b><br>' +
     (existing ? 'CAS ' + esc(cas) + ' 성분이 있는 [' + esc(existing.code + ' ' + existing.product) + '] 제품의 공단 PDF 항목에 저장합니다.' + (hits.length > 1 ? ' (같은 CAS 제품 ' + hits.length + '건 중 첫 번째)' : '') + ' '
-      : '관리대장에 같은 CAS 제품이 없어 새 제품으로 등록합니다. 관리번호·사용처·제조사 등 기본 정보를 채워 주세요. ') +
+      : '관리대장에 같은 CAS 제품이 없어 새 제품으로 등록합니다. ERP 번호·사용처·제조사 등 기본 정보를 채워 주세요. ') +
     '물질종류·보호구 ●는 규제현황·보호구로 자동 표시했습니다. <b>공단 자료 개정일</b>을 입력하고 저장하세요.' + (modes.length === 1 ? ' 저장하면 바로 ' + label[modes[0]] + ' 출력 창이 열립니다.' : '');
   openForm(existing ? existing.id : null, rec, note);
   pendingPrint = modes.length === 1 ? modes[0] : null;
@@ -607,7 +609,7 @@ $('sampleBtn').onclick = loadSamples;
 $('pdfFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importPdfs(f); };
 $('xlsFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importXlsx(f); };
 $('ghsImgDel').onclick = function(){ delete formBase.ghs_img; showImgs(); };
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js?v=20261202-3';
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js?v=20261202-4';
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeForm(); });
 
 $('modeLabel').textContent = '로컬 저장 모드 (서버 미연결)';

@@ -87,6 +87,18 @@
     }).map(function (x) { return x[1]; });
   }
 
+  // 사내 제품 정보 한 줄 (공단 양식 본문은 그대로, 제목 아래에만 표시)
+  function prodLine(r) {
+    var use = [r.process, r.purpose].filter(Boolean);
+    var parts = [
+      r.product ? ['제품명', r.product] : null,
+      r.manufacturer ? ['제조사', r.manufacturer] : null,
+      r.code ? ['ERP 번호', r.code] : null,
+      use.length ? ['사용처', use[0] + (use[1] ? '(' + use[1] + ')' : '')] : null
+    ].filter(Boolean);
+    return parts.length ? '<p class="prodline">' + parts.map(function (p) { return '<b>' + p[0] + '</b> ' + esc(p[1]); }).join('<span class="sep">·</span>') + '</p>' : '';
+  }
+
   function buildChemi(r, mode, opts) {
     opts = opts || {};
     r = fromRegister(r);
@@ -138,11 +150,12 @@
     return '<div class="chemi page ' + (admin ? 'admin' : 'worker') + '">' +
       '<header class="ch-top">' + logo + '<span class="aud">' + (admin ? '관리자용' : '근로자용') + '</span>' +
         '<div class="ttl"><h1>' + esc(r.name_kr) + '</h1><p>' + esc(r.name_en) + '</p></div></header>' +
+      prodLine(r) +
       (r.summary ? '<p class="summary">' + esc(r.summary) + '</p>' : '') +
       '<p class="must">- 아래의 필수정보 4가지(C·H·E·M)는 반드시 확인하고 사용하세요! -</p>' +
       C + H + E + M +
       '<footer class="ch-foot"><span>출처: ' + esc(r.source || '안전보건공단 화학물질정보(CHEM-i)') + ' · 공단 개정일 ' + esc(r.kosha_revision || '-') +
-        (r.code ? ' · 관리번호 ' + esc(r.code) : '') + (r.process ? ' · 사용처 ' + esc(r.process) : '') + ' · 출력일 ' + esc(opts.printed || '') + '</span>' +
+        ' · 출력일 ' + esc(opts.printed || '') + '</span>' +
         '<span class="team">INCERASOLUTION ' + esc(opts.team || '정보보안팀') + '</span></footer>' +
       '<p class="disc">본 자료는 공단 참고자료를 재배치한 사내 교육·게시용이며, 제조사 MSDS 및 법정 경고표지를 대체하지 않습니다.</p>' +
     '</div>';
