@@ -1,0 +1,9 @@
+# 업무 데이터·접속 정보는 이 공개 저장소에 올리지 않음
+config.js
+*.json
+*.csv
+*.pdf
+*.xlsx
+*.zip
+.env*
+node_modules/
