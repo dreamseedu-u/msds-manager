@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>INCERA MSDS 관리 프로그램</title>
 <style>
 :root{--navy:#1E3A5F;--line:#dce4ee;--bg:#f3f6fa;--text:#1d2d46;--muted:#66778d;--red:#c73636;--amber:#b56d0a;--green:#11855b}
@@ -31,6 +32,7 @@ main{padding:18px 24px;max-width:1600px;margin:auto}
 .err{color:var(--red);margin:0 0 10px;min-height:1em}
 .notice{background:#eef6ff;border:1px solid #b9d4f2;border-radius:8px;padding:10px 12px;margin-bottom:12px;line-height:1.6}
 .notice.hidden{display:none}
+.notice.err-box{background:#fde8e8;border-color:#f1b4b4;color:#7a1f1f}
 table{border-collapse:collapse;width:100%}
 th{background:#e9eff7;color:#2d4566;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid #edf1f6;vertical-align:top}
@@ -116,7 +118,7 @@ details.chemi-in .form{margin-top:4px}
 <body>
 <header>
   <div><h1>MSDS 관리대장 <small>INCERA 안전보건 · 시유효성 자재 통합</small></h1></div>
-  <span class="mode" id="modeLabel">로컬 저장 모드</span>
+  <span><span class="mode" id="modeLabel">로컬 저장 모드</span> <span class="mode">버전 20261202-3</span></span>
 </header>
 
 <main>
@@ -128,6 +130,7 @@ details.chemi-in .form{margin-top:4px}
         <option value="all">전체</option><option value="name">제품·성분명</option><option value="cas_no">CAS 번호</option><option value="code">관리번호</option>
       </select>
       <input id="q" placeholder="제품명, 성분명, CAS(67-64-1), ICSC-001" aria-label="검색어">
+      <button class="btn primary" id="searchBtn">조회</button>
       <button class="btn" id="clearBtn">초기화</button>
       <button class="btn danger" id="delSelBtn" disabled>선택 삭제</button>
       <span class="grow"></span>
@@ -228,15 +231,21 @@ details.chemi-in .form{margin-top:4px}
 
 <div id="printArea"></div>
 
-<script src="msds-core.js"></script>
-<script src="chemi-report.js"></script>
-<script src="register-import.js"></script>
-<script src="lib/pdf.min.js"></script>
-<script src="lib/pdf.worker.min.js"></script>
-<script src="lib/xlsx.full.min.js"></script>
-<script src="chemi-pdf.js"></script>
-<script src="sample-data.js"></script>
-<script src="config.example.js"></script>
+<script>
+window.onerror = function(msg, src, line){
+  var n = document.getElementById('notice');
+  if (n){ n.className = 'notice err-box'; n.innerHTML = '<b>프로그램을 불러오는 중 오류가 났습니다.</b> 키보드의 <b>Ctrl + F5</b>(맥: Cmd + Shift + R)로 새로고침해 주세요. 계속되면 이 문구를 캡처해 알려 주세요.<br><span class="hint">' + String(msg).replace(/[<>&]/g, '') + ' (' + String(src || '').split('/').pop() + ':' + line + ')</span>'; }
+};
+</script>
+<script src="msds-core.js?v=20261202-3"></script>
+<script src="chemi-report.js?v=20261202-3"></script>
+<script src="register-import.js?v=20261202-3"></script>
+<script src="lib/pdf.min.js?v=20261202-3"></script>
+<script src="lib/pdf.worker.min.js?v=20261202-3"></script>
+<script src="lib/xlsx.full.min.js?v=20261202-3"></script>
+<script src="chemi-pdf.js?v=20261202-3"></script>
+<script src="sample-data.js?v=20261202-3"></script>
+<script src="config.example.js?v=20261202-3"></script>
 <script>
 // config.js 가 있으면 그 값으로 덮어씀 (없으면 견본 기본값 사용)
 document.write('<script src="config.js" onerror="void 0"><\/script>');
@@ -250,6 +259,7 @@ CFG.reviewCycleDays = Number(CFG.reviewCycleDays) > 0 ? Number(CFG.reviewCycleDa
 CFG.warnDays = Number(CFG.warnDays) >= 0 && CFG.warnDays !== '' ? Number(CFG.warnDays) : 30;
 var KEY = 'INCERA_MSDS_V1';
 var records = load();
+var query = { q: '', field: 'all' };
 var editingId = null, statusFilter = '', formBase = {}, pendingPrint = null, selected = {}, shownIds = [];
 
 function $(id){ return document.getElementById(id); }
@@ -271,7 +281,7 @@ var SHELF_ORDER = { expired:0, soon:1, nodate:2, valid:3, none:4, disposed:5 };
 function visible(){
   var list;
   $('searchErr').textContent = '';
-  try { list = C.search(records, $('q').value, $('field').value); }
+  try { list = C.search(records, query.q, query.field); }
   catch(e){ $('searchErr').textContent = e.message; list = []; }
   var t = today();
   if (statusFilter === 'missing') list = list.filter(C.msdsMissing);
@@ -553,9 +563,10 @@ var LOGO = CFG.logoFile || 'logo.png', logoOk = false;
 $('legalBox').innerHTML = C.LEGAL.map(function(x){ return '<label><input type="checkbox" value="' + x[0] + '">' + x[1] + '</label>'; }).join('');
 $('ppeBox').innerHTML = C.PPE.map(function(x){ return '<label><input type="checkbox" value="' + x[0] + '">' + x[1] + '</label>'; }).join('');
 $('ghsBox').innerHTML = Object.keys(ChemiReport.GHS).map(function(c){ return '<label><input type="checkbox" value="' + c + '">' + c + ' ' + ChemiReport.GHS[c] + '</label>'; }).join('');
-$('q').addEventListener('input', render);
-$('field').addEventListener('change', render);
-$('clearBtn').onclick = function(){ $('q').value = ''; $('field').value = 'all'; statusFilter = ''; notice(''); render(); };
+function runSearch(){ query = { q: $('q').value, field: $('field').value }; render(); }
+$('searchBtn').onclick = runSearch;
+$('q').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); runSearch(); } });
+$('clearBtn').onclick = function(){ $('q').value = ''; $('field').value = 'all'; query = { q: '', field: 'all' }; statusFilter = ''; notice(''); render(); };
 $('cards').onclick = function(e){ var b = e.target.closest('.card'); if (!b) return; statusFilter = statusFilter === b.dataset.f ? '' : b.dataset.f; render(); };
 $('rows').onchange = function(e){
   var c = e.target.closest('[data-sel]'); if (!c) return;
@@ -596,7 +607,7 @@ $('sampleBtn').onclick = loadSamples;
 $('pdfFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importPdfs(f); };
 $('xlsFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importXlsx(f); };
 $('ghsImgDel').onclick = function(){ delete formBase.ghs_img; showImgs(); };
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js?v=20261202-3';
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeForm(); });
 
 $('modeLabel').textContent = '로컬 저장 모드 (서버 미연결)';
