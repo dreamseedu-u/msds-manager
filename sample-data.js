@@ -1,15 +1,19 @@
 /*
  * 개발·검사용 샘플 데이터 (가상)
- * - 물질명·CAS·UN 번호와 CHEM-i 항목은 공단 공개자료, 공급처·제조사·장소·MSDS 번호는 모두 가상 값
+ * - 물질명·CAS와 IPA의 공단 PDF 항목은 공단 공개자료, 제품명·제조사·관리번호·Lot 등은 모두 가상 값
  * - 실제 사내 데이터는 이 파일에 넣지 말 것
  */
 var MSDS_SAMPLE_DATA = [
-  { id: 'sample-1', name_kr: '아세톤', name_en: 'Acetone', aliases: ['디메틸케톤'], cas_no: '67-64-1', un_no: 'UN1090',
-    sds_no: 'SAMPLE-0001', supplier: '샘플상사(가상)', manufacturer: '가상화학', location: '조립실 A',
-    hazard: '인화성 액체 구분2, 눈 자극', revision_date: '2025-03-10', last_check: '2025-11-20', note: '세척용' },
-  { id: 'sample-2', name_kr: '이소프로필알코올', name_en: 'Isopropyl alcohol', aliases: ['IPA', '2-프로판올'], cas_no: '67-63-0', un_no: 'UN1219',
-    sds_no: 'SAMPLE-0002', supplier: '샘플상사(가상)', manufacturer: '가상화학', location: '광학 클린룸',
-    hazard: '인화성 액체 구분2, 눈 자극, 졸음', revision_date: '2024-06-01', last_check: '2025-12-15', note: '렌즈·미러 세정',
+  { id: 'sample-1', code: 'SMP-001', product: '아세톤 1L (가상 제품)', category: '세척제', model: 'AC-1000', manufacturer: '가상화학', process: '조립실 A', purpose: '세정',
+    components: [{ name: '아세톤', cas: '67-64-1', content: '99.5%' }], rev_date: '2025-03-10', rev_note: '최초작성', last_check: '2025-11-20',
+    unit: 'EA', qty: '2', freq: '주 1회', waste: 'O', legal: { mgmt: true, measure: true, exam: true }, ppe_flags: { resp: true, eye: true, glove: true },
+    lots: [{ stock: '2 ea', made_date: '2025-06-01', doe: '2026-12-20', basis: '개봉일로부터 12개월', disposed_date: '', note: '가상 Lot A' }], note: '' },
+  { id: 'sample-2', code: 'SMP-002', product: 'IPA 세정제 (가상 제품)', category: 'IPA', model: 'IPA-500', manufacturer: '가상화학', process: '광학 클린룸', purpose: '렌즈·미러 세정',
+    components: [{ name: '이소프로필 알콜', cas: '67-63-0', content: '99.9%' }], rev_date: '2024-06-01', rev_note: '최초작성', last_check: '2025-12-15',
+    unit: 'EA', qty: '4', freq: '매일', waste: 'O', legal: { mgmt: true, measure: true, exam: true }, ppe_flags: { resp: true, eye: true, body: true, glove: true },
+    lots: [{ stock: '1 ea', made_date: '2026-01-10', doe: '2028-01-09', basis: '제조일로부터 24개월', disposed_date: '', note: '가상 Lot B' },
+      { stock: '1 ea', made_date: '2024-01-05', doe: '2026-01-04', basis: '제조일로부터 24개월', disposed_date: '2026-01-04', disposed: true, note: '가상 Lot A' }],
+    note: '', name_kr: '이소프로필 알콜', name_en: 'Isopropyl alcohol', aliases: ['아이소프로판올', '아이소프로필 알코올', '이소프로필 알코올'], cas_no: '67-63-0',
     // ---- CHEM-i 출력 정보 (안전보건공단 CHEM-i 이소프로필 알콜 근로자용·관리자용 공개자료 기준) ----
     source: '안전보건공단 화학물질정보(CHEM-i)', kosha_revision: '2025-08-08',
     summary: '흡입 또는 피부접촉을 통해 신체에 흡수되고 피부점막자극과 중추신경장해, 간독성, 신장독성 및 생식기능의 이상을 유발할 수 있습니다.',
@@ -32,10 +36,8 @@ var MSDS_SAMPLE_DATA = [
       '격렬하게 중합반응하여 화재 또는 폭발을 일으킬 수 있습니다.'],
     aid_eye: '물로 조심해서 씻고 콘택트렌즈를 제거하세요.', aid_skin: '화상이 발생한 경우, 찬물로 식힌 후 피부에 들러붙은 옷은 제거하지 마세요.',
     aid_inhale: '호흡이 없는 경우, 인공호흡을 실시하세요.', aid_ingest: '입을 씻어내고 토하게 하지 마세요.' },
-  { id: 'sample-3', name_kr: '에탄올', name_en: 'Ethanol', aliases: ['에틸알코올'], cas_no: '64-17-5', un_no: 'UN1170',
-    sds_no: 'SAMPLE-0003', supplier: '테스트유통(가상)', manufacturer: '테스트케미칼', location: '조립실 B',
-    hazard: '인화성 액체 구분2', revision_date: '2023-09-15', last_check: '2024-10-01', note: '' },
-  { id: 'sample-4', name_kr: '톨루엔', name_en: 'Toluene', aliases: [], cas_no: '108-88-3', un_no: 'UN1294',
-    sds_no: 'SAMPLE-0004', supplier: '테스트유통(가상)', manufacturer: '테스트케미칼', location: '도장 부스',
-    hazard: '인화성 액체 구분2, 생식독성, 특정표적장기독성', revision_date: '2025-01-20', last_check: '', note: '확인일 미입력 예시' }
+  { id: 'sample-3', code: 'SMP-003', product: '경화제 (가상, MSDS 미확보 예시)', category: '경화제', model: 'HD-77', manufacturer: '테스트케미칼',
+    components: [], legal: {}, ppe_flags: {}, waste: 'O',
+    lots: [{ stock: '1 ea', made_date: '2026-03-01', doe: '2026-12-15', basis: '유효기간 표기 유', disposed_date: '', note: '가상 Lot C' }],
+    note: '시유효성 자재만 있고 MSDS 자료가 없는 예시' }
 ];

@@ -49,8 +49,46 @@
    * r: MSDS 레코드, mode: 'worker' | 'admin'
    * opts: { printed: 'YYYY-MM-DD', logoSrc: 'logo.png', team: '정보보안팀' }
    */
+  // 관리대장 기본 정보 → 공단 양식 칸 (공단 PDF 항목이 비어 있을 때 사용)
+  var LEGAL_TEXT = { mgmt: '관리대상유해물질', measure: '작업환경측정대상물질', exam: '특수건강진단대상물질', special: '특별관리물질',
+    permit: '허가대상물질', limit: '허용기준설정물질', banned: '제조등금지물질' };
+  var PPE_TEXT = [['resp', '방독마스크'], ['eye', '보안경'], ['glove', '내화학장갑'], ['body', '보호복']];
+  function fromRegister(r) {
+    var comps = Array.isArray(r.components) ? r.components : [];
+    var main = comps.filter(function (c) { return c && c.cas; })[0] || comps[0] || {};
+    var legal = r.legal || {}, pf = r.ppe_flags || {};
+    var regList = Object.keys(LEGAL_TEXT).filter(function (k) { return legal[k]; }).map(function (k) { return LEGAL_TEXT[k]; });
+    var ppeList = PPE_TEXT.filter(function (x) { return pf[x[0]]; }).map(function (x) { return x[1]; });
+    var hasLegal = Object.keys(legal).length > 0;
+    return Object.assign({}, r, {
+      name_kr: r.name_kr || r.product, name_en: r.name_en || (r.model && r.model !== r.product ? r.model : ''),
+      cas_no: r.cas_no || main.cas || '',
+      aliases: list(r.aliases).length ? r.aliases : comps.map(function (c) { return c.name; }).filter(function (n) { return n && n !== (r.name_kr || r.product); }),
+      reg_osh: r.reg_osh || (regList.length ? regList.join(', ') : (hasLegal ? '해당없음' : '')),
+      ppe: r.ppe || ppeList.join(', ')
+    });
+  }
+
+  // 출력 전에 비어 있는 공단 양식 항목 확인
+  var REQUIRED = [['summary', '요약 문구'], ['state', '상태'], ['hazard_classes', '유해성·위험성 분류'], ['health', '건강영향'],
+    ['exposure', '노출 감소 방법'], ['spill', '누출사고 대처방법'], ['aid_eye', '응급조치']];
+  function missingFields(r, mode) {
+    r = fromRegister(r);
+    var req = REQUIRED.slice();
+    req.push(mode === 'admin' ? ['handling', '취급방법'] : ['handling_short', '취급방법']);
+    req.push(mode === 'admin' ? ['storage', '저장방법'] : ['storage_short', '저장방법']);
+    if (mode === 'admin') req.push(['fire', '폭발·화재 대처방법']);
+    return req.filter(function (x) {
+      var v = r[x[0]];
+      if (x[0] === 'handling' || x[0] === 'handling_short') v = list(r.handling).concat(list(r.handling_short));
+      if (x[0] === 'storage' || x[0] === 'storage_short') v = list(r.storage).concat(list(r.storage_short));
+      return Array.isArray(v) ? !v.length : !String(v || '').trim();
+    }).map(function (x) { return x[1]; });
+  }
+
   function buildChemi(r, mode, opts) {
     opts = opts || {};
+    r = fromRegister(r);
     var admin = mode === 'admin';
     var health = (Array.isArray(r.health) ? r.health : []).filter(function (h) { return h && (h.k || h.d); });
     var handling = admin ? (list(r.handling).length ? r.handling : r.handling_short) : (list(r.handling_short).length ? r.handling_short : r.handling);
@@ -103,13 +141,13 @@
       '<p class="must">- 아래의 필수정보 4가지(C·H·E·M)는 반드시 확인하고 사용하세요! -</p>' +
       C + H + E + M +
       '<footer class="ch-foot"><span>출처: ' + esc(r.source || '안전보건공단 화학물질정보(CHEM-i)') + ' · 공단 개정일 ' + esc(r.kosha_revision || '-') +
-        (r.sds_no ? ' · 사내 MSDS ' + esc(r.sds_no) : '') + ' · 출력일 ' + esc(opts.printed || '') + '</span>' +
+        (r.code ? ' · 관리번호 ' + esc(r.code) : '') + (r.process ? ' · 사용처 ' + esc(r.process) : '') + ' · 출력일 ' + esc(opts.printed || '') + '</span>' +
         '<span class="team">INCERASOLUTION ' + esc(opts.team || '정보보안팀') + '</span></footer>' +
       '<p class="disc">본 자료는 공단 참고자료를 재배치한 사내 교육·게시용이며, 제조사 MSDS 및 법정 경고표지를 대체하지 않습니다.</p>' +
     '</div>';
   }
 
-  var api = { buildChemi: buildChemi, GHS: GHS };
+  var api = { buildChemi: buildChemi, GHS: GHS, fromRegister: fromRegister, missingFields: missingFields };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ChemiReport = api;
 })(this);

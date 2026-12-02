@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>INCERA MSDS 관리 프로그램</title>
 <style>
-:root{--navy:#1E3A5F;--navy2:#2b4f7d;--line:#dce4ee;--bg:#f3f6fa;--text:#1d2d46;--muted:#66778d;--red:#c73636;--amber:#b56d0a;--green:#11855b;--blue:#1b62c4}
+:root{--navy:#1E3A5F;--line:#dce4ee;--bg:#f3f6fa;--text:#1d2d46;--muted:#66778d;--red:#c73636;--amber:#b56d0a;--green:#11855b}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;font-size:13px;color:var(--text);background:var(--bg)}
 button,input,select,textarea{font:inherit}
 header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:18px;margin:0}header small{color:#c6d5ea}
 .mode{font-size:12px;background:#ffffff1f;border-radius:14px;padding:5px 11px}
-main{padding:18px 24px;max-width:1500px;margin:auto}
+main{padding:18px 24px;max-width:1600px;margin:auto}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left}
 .card small{color:var(--muted);display:block}.card strong{font-size:26px}
@@ -22,60 +22,48 @@ main{padding:18px 24px;max-width:1500px;margin:auto}
 .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar input,.toolbar select{border:1px solid #c9d5e4;border-radius:7px;padding:8px 10px;background:#fff}
-.toolbar input{width:260px}.grow{flex:1}
-.btn{border:1px solid #c3d1e3;background:#fff;color:var(--navy);border-radius:7px;padding:8px 12px;font-weight:600;cursor:pointer}
+.toolbar input{width:240px}.grow{flex:1}
+.btn{border:1px solid #c3d1e3;background:#fff;color:var(--navy);border-radius:7px;padding:8px 12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.danger{color:var(--red);border-color:#efc2c2}
 .btn.small{padding:4px 8px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .err{color:var(--red);margin:0 0 10px;min-height:1em}
+.notice{background:#eef6ff;border:1px solid #b9d4f2;border-radius:8px;padding:10px 12px;margin-bottom:12px;line-height:1.6}
+.notice.hidden{display:none}
 table{border-collapse:collapse;width:100%}
 th{background:#e9eff7;color:#2d4566;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid #edf1f6;vertical-align:top}
 .wrap{overflow:auto}
-.pill{border-radius:12px;padding:3px 8px;font-size:11px;white-space:nowrap}
-.pill.overdue{background:#fde8e8;color:var(--red)}.pill.soon{background:#fff1dc;color:var(--amber)}
-.pill.unchecked{background:#eceff3;color:#5d6b7c}.pill.ok{background:#dff5ea;color:var(--green)}
+.pill{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;margin:0 3px 3px 0}
+.pill.overdue,.pill.expired{background:#fde8e8;color:var(--red)}.pill.soon{background:#fff1dc;color:var(--amber)}
+.pill.unchecked,.pill.nodate,.pill.none{background:#eceff3;color:#5d6b7c}.pill.ok,.pill.valid{background:#dff5ea;color:var(--green)}
+.pill.disposed{background:#e4e7ec;color:#4b5563}.pill.missing{background:#7a1f1f;color:#fff}
+.tag{display:inline-block;border:1px solid #c9d5e4;border-radius:4px;padding:0 4px;font-size:11px;margin:0 2px 2px 0;color:#2d4566;background:#f6f9fc}
 .muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:30px}
 .modalbg{position:fixed;inset:0;background:#0f203b88;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-.modal{background:#fff;border-radius:12px;width:min(900px,98vw);max-height:94vh;display:flex;flex-direction:column}
+.modal{background:#fff;border-radius:12px;width:min(980px,98vw);max-height:94vh;display:flex;flex-direction:column}
 .modal header{border-radius:12px 12px 0 0}
 .modal .body{padding:18px;overflow:auto}
 .modal .foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-.form label{display:block;font-weight:600;margin-bottom:5px}.form label em{color:var(--red);font-style:normal}
-.form input,.form textarea{width:100%;border:1px solid #c9d5e4;border-radius:7px;padding:8px}
-.form .full{grid-column:1/-1}.form textarea{min-height:60px}
-.form .sect{margin-top:8px;padding:8px 10px;background:#e9eff7;border-left:4px solid var(--navy);font-weight:700}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px}
+.form label{display:block;font-weight:600;margin-bottom:4px}.form label em{color:var(--red);font-style:normal}
+.form input,.form textarea,.form select{width:100%;border:1px solid #c9d5e4;border-radius:7px;padding:7px 8px;background:#fff}
+.form .c2{grid-column:span 2}.form .full{grid-column:1/-1}.form textarea{min-height:56px}
+.form .sect{margin-top:8px;padding:7px 10px;background:#e9eff7;border-left:4px solid var(--navy);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rows td,.rows th{padding:4px}.rows input{padding:6px}.rows th{font-size:12px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px}.checks label{font-weight:400;display:flex;gap:5px;align-items:center;margin:0}.checks input{width:auto}
 .phys4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+details.chemi-in{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:0 12px 12px}
+details.chemi-in summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--navy)}
+details.chemi-in .form{margin-top:4px}
 #importNote{background:#fff8e6;border:1px solid #f0d49a;border-radius:8px;padding:10px;line-height:1.6}
 #healthImgs img{height:28px;margin:4px 6px 0 0;vertical-align:middle;border:1px solid #ddd}
-.ghsbox{display:flex;flex-wrap:wrap;gap:6px 14px}.ghsbox label{font-weight:400;display:flex;gap:4px;align-items:center;margin:0}.ghsbox input{width:auto}
-.hint{font-size:11px;color:var(--muted)}
+.hint{font-size:11px;color:var(--muted);font-weight:400}
 .hidden{display:none!important}
 #printArea{display:none}
-@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.toolbar input{width:100%}}
-
-/* ---- 출력 ---- */
-.report{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#111}
-.report h2{text-align:center;font-size:18px;margin:0 0 6px}
-.report .meta{display:flex;justify-content:space-between;font-size:10px;border-bottom:2px solid var(--navy);padding-bottom:5px;margin-bottom:8px}
-.report table{font-size:9.5px;table-layout:fixed;width:100%}
-.report th,.report td{border:1px solid #888;padding:4px 5px;word-break:break-all}
-.report th{background:#e6ecf4!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.report .sum{font-size:10px;margin:6px 0}
-.sign{float:right;border-collapse:collapse;margin-bottom:6px;width:auto!important}
-.sign td,.sign th{width:62px;text-align:center}.sign td{height:38px}
-.sheet h3{font-size:12px;background:var(--navy)!important;color:#fff;padding:4px 7px;margin:10px 0 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.sheet th{width:22%}
-.foot-note{font-size:9px;color:#555;margin-top:6px}
-@media print{
-  body{background:#fff}
-  body>*:not(#printArea){display:none!important}
-  #printArea{display:block}
-  .page{page-break-after:always}.page:last-child{page-break-after:auto}
-}
-@page{size:A4;margin:12mm}
-
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr 1fr}.toolbar input{width:100%}}
+@media print{body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block}.page{page-break-after:always}.page:last-child{page-break-after:auto}}
 /* ---- CHEM-i 1장 출력 ---- */
 .chemi{width:194mm;min-height:279mm;margin:0 auto;border:2.2mm solid #1E3A5F;border-radius:3mm;padding:3.5mm 4.5mm 2.5mm;font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1b1b1b;font-size:8.6pt;line-height:1.38;display:flex;flex-direction:column;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .chemi *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -127,32 +115,32 @@ td{padding:9px 8px;border-bottom:1px solid #edf1f6;vertical-align:top}
 </head>
 <body>
 <header>
-  <div><h1>MSDS 관리 프로그램 <small>INCERA 안전보건</small></h1></div>
+  <div><h1>MSDS 관리대장 <small>INCERA 안전보건 · 시유효성 자재 통합</small></h1></div>
   <span class="mode" id="modeLabel">로컬 저장 모드</span>
 </header>
 
 <main>
   <div class="cards" id="cards"></div>
+  <div class="notice hidden" id="notice"></div>
   <div class="panel">
     <div class="toolbar">
       <select id="field" aria-label="검색 항목">
-        <option value="all">전체</option><option value="name">제품명</option>
-        <option value="cas_no">CAS 번호</option><option value="un_no">UN 번호</option><option value="sds_no">MSDS 번호</option>
+        <option value="all">전체</option><option value="name">제품·성분명</option><option value="cas_no">CAS 번호</option><option value="code">관리번호</option>
       </select>
-      <input id="q" placeholder="제품명, CAS(67-64-1), UN1090 검색" aria-label="검색어">
+      <input id="q" placeholder="제품명, 성분명, CAS(67-64-1), ICSC-001" aria-label="검색어">
       <button class="btn" id="clearBtn">초기화</button>
       <span class="grow"></span>
       <label class="btn primary" title="공단 화학물질정보에서 받은 근로자용·관리자용 PDF (둘 다 선택 가능)">공단 PDF 불러오기<input type="file" id="pdfFile" accept=".pdf,application/pdf" multiple hidden></label>
+      <label class="btn" title="MSDS 관리대장.xlsx, 시유효성 자재 관리대장.xlsx (둘 다 선택 가능)">엑셀 대장 불러오기<input type="file" id="xlsFile" accept=".xlsx,.xls" multiple hidden></label>
       <button class="btn" id="addBtn">+ 신규 등록</button>
-      <button class="btn" id="printListBtn">대장 출력</button>
       <button class="btn" id="csvBtn">Excel(CSV)</button>
       <button class="btn" id="backupBtn">백업</button>
       <label class="btn">복원<input type="file" id="restoreFile" accept=".json" hidden></label>
-      <button class="btn" id="sampleBtn">샘플 불러오기</button>
+      <button class="btn" id="sampleBtn">샘플</button>
     </div>
     <p class="err" id="searchErr"></p>
     <div class="wrap"><table>
-      <thead><tr><th>상태</th><th>제품명</th><th>CAS</th><th>UN</th><th>공급처</th><th>사용장소</th><th>개정일</th><th>최신본 확인일</th><th>다음 확인 기한</th><th></th></tr></thead>
+      <thead><tr><th>상태</th><th>관리번호</th><th>제품명</th><th>사용처 / 용도</th><th>구성성분 (CAS)</th><th>물질종류</th><th>보호구</th><th>유효기간 (사용 중)</th><th>MSDS 제·개정 / 확인 기한</th><th>공단 양식 출력</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="hint">데이터는 이 PC의 브라우저에만 저장됩니다. 브라우저 기록 삭제 시 지워질 수 있으니 <b>백업</b>을 주기적으로 받아 두세요.</p>
@@ -164,47 +152,72 @@ td{padding:9px 8px;border-bottom:1px solid #edf1f6;vertical-align:top}
     <header><b id="modalTitle">MSDS 등록</b><button class="btn small" id="closeX">닫기</button></header>
     <div class="body">
       <p class="err" id="formErr"></p>
-      <form class="form" id="form">
-        <div><label>제품명(국문) <em>*</em></label><input name="name_kr"></div>
-        <div><label>제품명(영문)</label><input name="name_en"></div>
-        <div class="full"><label>다른 이름</label><input name="aliases" placeholder="쉼표로 구분 (예: IPA, 2-프로판올)"></div>
-        <div><label>CAS 번호</label><input name="cas_no" placeholder="67-64-1"></div>
-        <div><label>UN 번호</label><input name="un_no" placeholder="UN1090"></div>
-        <div><label>MSDS 번호</label><input name="sds_no"></div>
-        <div><label>사용장소</label><input name="location"></div>
-        <div><label>공급처</label><input name="supplier"></div>
+      <div class="hidden" id="importNote"></div>
+      <form class="form" id="form" autocomplete="off">
+        <div class="full sect">기본 정보 <span class="hint">MSDS 관리대장 · 시유효성 자재 관리대장 공통</span></div>
+        <div><label>관리번호</label><input name="code" placeholder="ICSC-001"></div>
+        <div class="c2"><label>제품명 <em>*</em></label><input name="product"></div>
+        <div><label>품목 구분</label><input name="category" placeholder="경화제, IPA, 세척제"></div>
+        <div><label>모델명(품번)</label><input name="model"></div>
         <div><label>제조사</label><input name="manufacturer"></div>
-        <div class="full"><label>유해성·경고표지</label><input name="hazard" placeholder="예: 인화성 액체 구분2, 눈 자극"></div>
-        <div><label>MSDS 개정일</label><input name="revision_date" type="date"></div>
-        <div><label>최신본 확인일</label><input name="last_check" type="date"><p class="hint" id="cycleHint"></p></div>
+        <div><label>사용처(공정)</label><input name="process"></div>
+        <div><label>사용용도</label><input name="purpose"></div>
+
+        <div class="full sect">구성성분의 명칭 및 함유량 <button type="button" class="btn small" data-add="comp">+ 성분 추가</button></div>
+        <div class="full"><table class="rows"><thead><tr><th style="width:40%">화학물질명</th><th style="width:25%">CAS번호</th><th>함유량</th><th></th></tr></thead><tbody id="compRows"></tbody></table></div>
+
+        <div class="full sect">MSDS 제·개정 및 월평균 사용량</div>
+        <div><label>제·개정 일자</label><input name="rev_date" type="date"></div>
+        <div class="c2"><label>제·개정 주요내용</label><input name="rev_note" placeholder="최초작성"></div>
+        <div><label>최신본 확인일</label><input name="last_check" type="date"><span class="hint" id="cycleHint"></span></div>
+        <div><label>단위</label><input name="unit" placeholder="EA, L, kg"></div>
+        <div><label>수량</label><input name="qty"></div>
+        <div><label>사용빈도</label><input name="freq"></div>
+        <div><label>폐기물 분류</label><select name="waste"><option value="">-</option><option>O</option><option>X</option></select></div>
+
+        <div class="full sect">물질종류 · 보호구 (●) <button type="button" class="btn small" id="autoFlags" title="공단 PDF 항목의 규제현황·개인보호구 내용으로 표시">공단 자료로 자동 표시</button></div>
+        <div class="c2"><label>물질종류</label><div class="checks" id="legalBox"></div></div>
+        <div class="c2"><label>보호구</label><div class="checks" id="ppeBox"></div></div>
+
+        <div class="full sect">입고분 · 유효기간 (시유효성 자재) <button type="button" class="btn small" data-add="lot">+ 입고분 추가</button></div>
+        <div class="full"><table class="rows"><thead><tr><th>수량(단위)</th><th>구입/제조일</th><th>유효기간(DOE)</th><th>유효기간 기준</th><th>폐기일</th><th>입고번호·Lot·비고</th><th>상태</th><th></th></tr></thead><tbody id="lotRows"></tbody></table></div>
+
         <div class="full"><label>비고</label><textarea name="note"></textarea></div>
 
-        <div class="full hidden" id="importNote"></div>
-        <div class="full sect">CHEM-i 출력 정보 <span class="hint">— 공단 화학물질정보(CHEM-i) 근로자용·관리자용 자료를 보고 입력. 목록 항목은 한 줄에 하나씩</span></div>
-        <div><label>출처</label><input name="source" placeholder="안전보건공단 화학물질정보(CHEM-i)"></div>
-        <div><label>공단 자료 개정일</label><input name="kosha_revision" type="date"></div>
-        <div class="full"><label>요약 문구 (상단)</label><textarea name="summary" placeholder="흡입 또는 피부접촉을 통해 ..."></textarea></div>
-        <div class="full"><label>상태</label><input name="state" placeholder="무색의 ... 액체"></div>
-        <div class="full phys4"><div><label>끓는점</label><input name="bp"></div><div><label>인화점</label><input name="fp"></div><div><label>증기압</label><input name="vp"></div><div><label>비중</label><input name="sg"></div></div>
-        <div class="full"><label>GHS 그림문자</label><div id="ghsImgWrap" class="hidden"><img id="ghsImgPrev" style="height:70px"> <span class="hint">공단 PDF 원본 그림을 출력에 사용합니다.</span> <button type="button" class="btn small" id="ghsImgDel">원본 그림 빼기</button></div><div id="ghsBox" class="ghsbox"></div></div>
-        <div class="full"><label>유해성·위험성 분류</label><textarea name="hazard_classes" data-list placeholder="인화성 액체&#10;눈 자극성"></textarea></div>
-        <div class="full"><label>건강영향 <span class="hint">(한 줄에 "키워드 | 설명", 최대 4개 권장)</span></label><textarea name="health" placeholder="눈 | 심한 눈 자극 유발"></textarea><div id="healthImgs" class="hint"></div></div>
-        <div><label>취급방법 — 근로자용 (짧게)</label><textarea name="handling_short" data-list></textarea></div>
-        <div><label>저장방법 — 근로자용 (짧게)</label><textarea name="storage_short" data-list></textarea></div>
-        <div><label>취급방법 — 관리자용 (상세)</label><textarea name="handling" data-list></textarea></div>
-        <div><label>저장방법 — 관리자용 (상세)</label><textarea name="storage" data-list></textarea></div>
-        <div class="full"><label>노출 감소 방법 (E)</label><textarea name="exposure" data-list></textarea></div>
-        <div class="full"><label>개인보호구</label><input name="ppe" placeholder="방독마스크, 보안경, 내화학장갑, 보호복"></div>
-        <div><label>규제 — 산업안전보건법</label><input name="reg_osh"></div>
-        <div><label>규제 — 화학물질관리법</label><input name="reg_chem"></div>
-        <div><label>규제 — 위험물안전관리법</label><input name="reg_dang"></div>
-        <div></div>
-        <div class="full"><label>누출사고 대처방법</label><textarea name="spill" data-list></textarea></div>
-        <div class="full"><label>폭발·화재 대처방법 (관리자용)</label><textarea name="fire" data-list></textarea></div>
-        <div><label>응급조치 — 눈</label><textarea name="aid_eye"></textarea></div>
-        <div><label>응급조치 — 피부</label><textarea name="aid_skin"></textarea></div>
-        <div><label>응급조치 — 흡입</label><textarea name="aid_inhale"></textarea></div>
-        <div><label>응급조치 — 먹었을 때</label><textarea name="aid_ingest"></textarea></div>
+        <details class="chemi-in" id="chemiBox">
+          <summary>공단 PDF 항목 (근로자용·관리자용 출력 내용) <span class="hint" id="chemiState"></span></summary>
+          <div class="form">
+            <div class="full hint">[공단 PDF 불러오기]로 자동으로 채워집니다. 비어 있으면 출력 시 관리대장 기본 정보(제품명·CAS·물질종류·보호구)로 대신 채웁니다. 목록은 한 줄에 하나씩.</div>
+            <div class="c2"><label>물질명(공단)</label><input name="name_kr" placeholder="비우면 제품명 사용"></div>
+            <div class="c2"><label>영문명</label><input name="name_en"></div>
+            <div class="c2"><label>유사명</label><input name="aliases" placeholder="쉼표로 구분"></div>
+            <div><label>CAS(공단 물질)</label><input name="cas_no" placeholder="비우면 성분 CAS"></div>
+            <div><label>공단 자료 개정일</label><input name="kosha_revision" type="date"></div>
+            <div class="c2"><label>출처</label><input name="source" placeholder="안전보건공단 화학물질정보(CHEM-i)"></div>
+            <div class="c2"><label>상태</label><input name="state"></div>
+            <div class="full"><label>요약 문구 (상단)</label><textarea name="summary"></textarea></div>
+            <div class="full phys4"><div><label>끓는점</label><input name="bp"></div><div><label>인화점</label><input name="fp"></div><div><label>증기압</label><input name="vp"></div><div><label>비중</label><input name="sg"></div></div>
+            <div class="full"><label>GHS 그림문자</label><div id="ghsImgWrap" class="hidden"><img id="ghsImgPrev" style="height:60px" alt=""> <span class="hint">공단 PDF 원본 그림을 사용합니다.</span> <button type="button" class="btn small" id="ghsImgDel">원본 그림 빼기</button></div><div class="checks" id="ghsBox"></div></div>
+            <div class="c2"><label>유해성·위험성 분류</label><textarea name="hazard_classes" data-list></textarea></div>
+            <div class="c2"><label>건강영향 <span class="hint">"키워드 | 설명"</span></label><textarea name="health"></textarea><div id="healthImgs" class="hint"></div></div>
+            <div class="c2"><label>취급방법 — 근로자용</label><textarea name="handling_short" data-list></textarea></div>
+            <div class="c2"><label>저장방법 — 근로자용</label><textarea name="storage_short" data-list></textarea></div>
+            <div class="c2"><label>취급방법 — 관리자용</label><textarea name="handling" data-list></textarea></div>
+            <div class="c2"><label>저장방법 — 관리자용</label><textarea name="storage" data-list></textarea></div>
+            <div class="c2"><label>노출 감소 방법</label><textarea name="exposure" data-list></textarea></div>
+            <div class="c2"><label>개인보호구 <span class="hint">비우면 보호구 ●로 작성</span></label><input name="ppe"></div>
+            <div><label>규제 — 산업안전보건법</label><input name="reg_osh" placeholder="비우면 물질종류 ●로 작성"></div>
+            <div><label>규제 — 화학물질관리법</label><input name="reg_chem"></div>
+            <div><label>규제 — 위험물안전관리법</label><input name="reg_dang"></div>
+            <div></div>
+            <div class="c2"><label>누출사고 대처방법</label><textarea name="spill" data-list></textarea></div>
+            <div class="c2"><label>폭발·화재 대처방법 (관리자용)</label><textarea name="fire" data-list></textarea></div>
+            <div><label>응급조치 — 눈</label><textarea name="aid_eye"></textarea></div>
+            <div><label>응급조치 — 피부</label><textarea name="aid_skin"></textarea></div>
+            <div><label>응급조치 — 흡입</label><textarea name="aid_inhale"></textarea></div>
+            <div><label>응급조치 — 먹었을 때</label><textarea name="aid_ingest"></textarea></div>
+          </div>
+        </details>
       </form>
     </div>
     <div class="foot">
@@ -220,8 +233,10 @@ td{padding:9px 8px;border-bottom:1px solid #edf1f6;vertical-align:top}
 
 <script src="msds-core.js"></script>
 <script src="chemi-report.js"></script>
+<script src="register-import.js"></script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
 <script src="chemi-pdf.js"></script>
 <script src="sample-data.js"></script>
 <script src="config.example.js"></script>
@@ -238,115 +253,172 @@ CFG.reviewCycleDays = Number(CFG.reviewCycleDays) > 0 ? Number(CFG.reviewCycleDa
 CFG.warnDays = Number(CFG.warnDays) >= 0 && CFG.warnDays !== '' ? Number(CFG.warnDays) : 30;
 var KEY = 'INCERA_MSDS_V1';
 var records = load();
-var editingId = null;
-var statusFilter = '';
+var editingId = null, statusFilter = '', formBase = {}, pendingPrint = null;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function today(){ var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
 function uid(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
-function load(){ try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function load(){ try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v.map(C.migrate) : []; } catch(e){ return []; } }
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(records)); return true; }
   catch(e){ alert('저장하지 못했습니다. 브라우저 저장공간을 확인하세요.'); return false; }
 }
+function byId(id){ return records.filter(function(x){ return x.id === id; })[0]; }
+function notice(html){ $('notice').innerHTML = html || ''; $('notice').classList.toggle('hidden', !html); }
 
-function sortKey(r){ var d = C.dueStatus(r, today(), CFG); return ({overdue:0,soon:1,unchecked:2,ok:3})[d.status] + (d.due || '9999'); }
-
+// ---- 목록 ----
+var SHELF_ORDER = { expired:0, soon:1, nodate:2, valid:3, none:4, disposed:5 };
 function visible(){
   var list;
   $('searchErr').textContent = '';
   try { list = C.search(records, $('q').value, $('field').value); }
   catch(e){ $('searchErr').textContent = e.message; list = []; }
-  if (statusFilter) list = list.filter(function(r){ return C.dueStatus(r, today(), CFG).status === statusFilter; });
-  return list.sort(function(a,b){ return sortKey(a) < sortKey(b) ? -1 : 1; });
+  var t = today();
+  if (statusFilter === 'missing') list = list.filter(C.msdsMissing);
+  if (statusFilter === 'msds') list = list.filter(function(r){ var s = C.dueStatus(r, t, CFG).status; return s === 'overdue' || s === 'soon'; });
+  if (statusFilter === 'shelf') list = list.filter(function(r){ var s = C.shelfStatus(r, t, CFG).status; return s === 'expired' || s === 'soon'; });
+  return list.sort(function(a, b){ return String(a.code || '~').localeCompare(String(b.code || '~'), 'ko', { numeric: true }); });
 }
 
 function render(){
-  var s = C.summarize(records, today(), CFG);
-  var cards = [['', '전체 등록', s.total, ''], ['overdue', '확인 기한 경과', s.overdue, 'red'], ['soon', CFG.warnDays + '일 이내 기한', s.soon, 'amber'], ['unchecked', '확인일 미입력', s.unchecked, 'gray']];
+  var t = today(), s = C.summarize(records, t, CFG);
+  var cards = [['', '전체 등록 제품', s.total, ''], ['missing', 'MSDS 미확보 (자료 입력 필요)', s.missing, 'red'],
+    ['msds', 'MSDS 최신본 확인 기한 경과·임박', s.overdue + s.soon, 'amber'], ['shelf', '유효기간 만료·' + CFG.warnDays + '일 이내', s.shelfAlert, 'red']];
   $('cards').innerHTML = cards.map(function(c){
     return '<button class="card ' + c[3] + (statusFilter === c[0] ? ' on' : '') + '" data-f="' + c[0] + '"><small>' + c[1] + '</small><strong>' + c[2] + '</strong> 건</button>';
   }).join('');
   var list = visible();
   $('rows').innerHTML = list.length ? list.map(function(r){
-    var d = C.dueStatus(r, today(), CFG);
-    var left = d.left == null ? '' : d.left < 0 ? ' (' + (-d.left) + '일 경과)' : ' (D-' + d.left + ')';
-    return '<tr><td><span class="pill ' + d.status + '">' + C.STATUS_LABEL[d.status] + '</span></td>' +
-      '<td><b>' + esc(r.name_kr) + '</b><br><span class="muted">' + esc(r.name_en) + '</span></td>' +
-      '<td>' + esc(r.cas_no) + '</td><td>' + esc(r.un_no) + '</td><td>' + esc(r.supplier) + '</td><td>' + esc(r.location) + '</td>' +
-      '<td>' + esc(r.revision_date) + '</td><td>' + esc(r.last_check) + '</td><td>' + esc(d.due) + '<span class="muted">' + left + '</span></td>' +
-      '<td style="white-space:nowrap"><button class="btn small" data-edit="' + esc(r.id) + '">수정</button> <button class="btn small" data-chemi="worker" data-id="' + esc(r.id) + '">근로자용</button> <button class="btn small" data-chemi="admin" data-id="' + esc(r.id) + '">관리자용</button></td></tr>';
-  }).join('') : '<tr><td colspan="10" class="empty">' + (records.length ? '검색 결과가 없습니다.' : '등록된 MSDS가 없습니다. [+ 신규 등록] 또는 [샘플 불러오기]로 시작하세요.') + '</td></tr>';
+    var d = C.dueStatus(r, t, CFG), sh = C.shelfStatus(r, t, CFG), miss = C.msdsMissing(r);
+    var comps = (r.components || []).map(function(c){ return esc(c.name || '-') + (c.cas ? ' <span class="muted">(' + esc(c.cas) + ')</span>' : '') + (c.content ? ' <span class="muted">' + esc(c.content) + '</span>' : ''); }).join('<br>');
+    var legal = C.LEGAL.filter(function(x){ return (r.legal || {})[x[0]]; }).map(function(x){ return '<span class="tag">' + x[1] + '</span>'; }).join('');
+    var ppe = C.PPE.filter(function(x){ return (r.ppe_flags || {})[x[0]]; }).map(function(x){ return '<span class="tag">' + x[1].replace('보호', '') + '</span>'; }).join('');
+    var activeLots = (r.lots || []).filter(function(l){ return C.lotStatus(l, t, CFG).status !== 'disposed'; });
+    var nearest = activeLots.map(function(l){ return l.doe; }).filter(Boolean).sort()[0];
+    var shelf = sh.status === 'none' ? '<span class="muted">-</span>' : '<span class="pill ' + sh.status + '">' + C.SHELF_LABEL[sh.status] + '</span>' +
+      (sh.active ? '<br><span class="muted">' + sh.active + '건' + (nearest ? ' · 가장 빠른 ' + esc(nearest) : '') + '</span>' : '');
+    var chemiOk = ChemiReport.missingFields(r, 'worker').length < 5;
+    return '<tr><td>' + (miss ? '<span class="pill missing">MSDS 미확보</span>' : '<span class="pill ' + d.status + '">' + C.STATUS_LABEL[d.status] + '</span>') + '</td>' +
+      '<td>' + esc(r.code) + '</td>' +
+      '<td><b>' + esc(r.product) + '</b>' + ((r.category || r.model) ? '<br><span class="muted">' + esc([r.category, r.model].filter(Boolean).join(' · ')) + '</span>' : '') +
+        (r.manufacturer ? '<br><span class="muted">' + esc(r.manufacturer) + '</span>' : '') + '</td>' +
+      '<td>' + esc(r.process) + (r.purpose ? '<br><span class="muted">' + esc(r.purpose) + '</span>' : '') + '</td>' +
+      '<td>' + (comps || '<span class="muted">-</span>') + '</td><td>' + legal + '</td><td>' + ppe + '</td><td>' + shelf + '</td>' +
+      '<td>' + esc(r.rev_date || '-') + (r.rev_note ? ' <span class="muted">' + esc(r.rev_note) + '</span>' : '') + '<br><span class="muted">확인 기한 ' + esc(d.due || '미입력') + '</span></td>' +
+      '<td style="white-space:nowrap"><button class="btn small" data-edit="' + esc(r.id) + '">수정</button><br>' +
+        '<button class="btn small" data-chemi="worker" data-id="' + esc(r.id) + '"' + (chemiOk ? '' : ' title="공단 PDF 항목이 비어 있습니다"') + '>근로자용</button> ' +
+        '<button class="btn small" data-chemi="admin" data-id="' + esc(r.id) + '">관리자용</button>' +
+        (chemiOk ? '' : '<br><span class="hint">공단 PDF 필요</span>') + '</td></tr>';
+  }).join('') : '<tr><td colspan="10" class="empty">' + (records.length ? '검색 결과가 없습니다.' : '등록된 제품이 없습니다. [엑셀 대장 불러오기], [공단 PDF 불러오기] 또는 [+ 신규 등록]으로 시작하세요.') + '</td></tr>';
 }
 
-// ---- 등록/수정 ----
-var formBase = {}, pendingPrint = null;
+// ---- 등록·수정 화면 ----
+var SIMPLE = ['code','product','category','model','manufacturer','process','purpose','rev_date','rev_note','last_check','unit','qty','freq','waste','note',
+  'name_kr','name_en','cas_no','kosha_revision','source','state','summary','bp','fp','vp','sg','ppe','reg_osh','reg_chem','reg_dang','aid_eye','aid_skin','aid_inhale','aid_ingest'];
+var LISTS = ['hazard_classes','handling_short','storage_short','handling','storage','exposure','spill','fire'];
+
+function compRow(c){
+  c = c || {};
+  return '<tr><td><input data-c="name" value="' + esc(c.name) + '"></td><td><input data-c="cas" value="' + esc(c.cas) + '" placeholder="67-63-0"></td>' +
+    '<td><input data-c="content" value="' + esc(c.content) + '" placeholder="99.9%, 혼합물"></td><td><button type="button" class="btn small danger" data-del>삭제</button></td></tr>';
+}
+function lotRow(l){
+  l = l || {};
+  var st = (l.disposed || l.disposed_date) ? 'disposed' : C.lotStatus(l, today(), CFG).status;
+  return '<tr data-disposed="' + (l.disposed ? 1 : '') + '"><td><input data-l="stock" value="' + esc(l.stock) + '" placeholder="1 ea"></td>' +
+    '<td><input type="date" data-l="made_date" value="' + esc(l.made_date) + '"></td><td><input type="date" data-l="doe" value="' + esc(l.doe) + '"></td>' +
+    '<td><input data-l="basis" value="' + esc(l.basis) + '" placeholder="개봉일로부터 24개월"></td><td><input type="date" data-l="disposed_date" value="' + esc(l.disposed_date) + '"></td>' +
+    '<td><input data-l="note" value="' + esc(l.note) + '"></td><td><span class="pill ' + st + '">' + C.SHELF_LABEL[st] + '</span></td>' +
+    '<td><button type="button" class="btn small danger" data-del>삭제</button></td></tr>';
+}
+
 function openForm(id, preset, note){
   editingId = id || null;
-  var r = preset || (id ? records.filter(function(x){ return x.id === id; })[0] : {}) || {};
-  formBase = JSON.parse(JSON.stringify(r));
-  $('importNote').classList.toggle('hidden', !note);
-  $('importNote').innerHTML = note || '';
-  showImgs();
+  var r = preset || (id ? byId(id) : null) || { code: C.nextCode(records), components: [{}], lots: [] };
+  formBase = clone(r);
   var f = $('form');
-  Array.prototype.forEach.call(f.elements, function(el){
-    if (el.type === 'checkbox'){ el.checked = (r.ghs || []).indexOf(el.value) >= 0; return; }
-    var v = r[el.name];
-    if (el.name === 'health') v = (v || []).map(function(h){ return h.k ? h.k + ' | ' + h.d : h.d; }).join('\n');
-    else if (Array.isArray(v)) v = v.join(el.hasAttribute('data-list') ? '\n' : ', ');
-    el.value = v || '';
-  });
-  $('modalTitle').textContent = id ? 'MSDS 수정' : 'MSDS 신규 등록';
+  SIMPLE.forEach(function(k){ if (f.elements[k]) f.elements[k].value = r[k] || ''; });
+  LISTS.forEach(function(k){ f.elements[k].value = (r[k] || []).join('\n'); });
+  f.elements.aliases.value = (r.aliases || []).join(', ');
+  f.elements.health.value = (r.health || []).map(function(h){ return h.k ? h.k + ' | ' + h.d : h.d; }).join('\n');
+  document.querySelectorAll('#legalBox input').forEach(function(el){ el.checked = !!(r.legal || {})[el.value]; });
+  document.querySelectorAll('#ppeBox input').forEach(function(el){ el.checked = !!(r.ppe_flags || {})[el.value]; });
+  document.querySelectorAll('#ghsBox input').forEach(function(el){ el.checked = (r.ghs || []).indexOf(el.value) >= 0; });
+  $('compRows').innerHTML = ((r.components && r.components.length) ? r.components : [{}]).map(compRow).join('');
+  $('lotRows').innerHTML = (r.lots || []).map(lotRow).join('');
+  $('modalTitle').textContent = id ? '제품 수정 — ' + (r.code || '') : '제품 신규 등록';
   $('delBtn').classList.toggle('hidden', !id);
   $('formErr').textContent = '';
-  $('cycleHint').textContent = '다음 확인 기한 = 확인일 + ' + CFG.reviewCycleDays + '일';
+  $('importNote').classList.toggle('hidden', !note); $('importNote').innerHTML = note || '';
+  $('cycleHint').textContent = '확인 기한 = 확인일 + ' + CFG.reviewCycleDays + '일';
+  var miss = ChemiReport.missingFields(r, 'admin');
+  $('chemiState').textContent = miss.length ? '— 비어 있음: ' + miss.join(', ') : '— 입력 완료';
+  $('chemiBox').open = !!note;
+  showImgs();
   $('modal').classList.remove('hidden');
-  f.elements.name_kr.focus();
+  f.elements.product.focus();
 }
 function closeForm(){ $('modal').classList.add('hidden'); editingId = null; pendingPrint = null; }
 function showImgs(){
   $('ghsImgWrap').classList.toggle('hidden', !formBase.ghs_img);
   if (formBase.ghs_img) $('ghsImgPrev').src = formBase.ghs_img;
   var imgs = (formBase.health || []).filter(function(h){ return h.img; });
-  $('healthImgs').innerHTML = imgs.length ? '공단 원본 키워드 그림: ' + imgs.map(function(h){ return '<img src="' + h.img + '">'; }).join('') + ' (줄 순서대로 적용)' : '';
+  $('healthImgs').innerHTML = imgs.length ? '공단 원본 키워드 그림: ' + imgs.map(function(h){ return '<img src="' + h.img + '" alt="">'; }).join('') + ' (줄 순서대로 적용)' : '';
+}
+
+function readForm(){
+  var f = $('form'), data = {};
+  SIMPLE.forEach(function(k){ if (f.elements[k]) data[k] = f.elements[k].value.trim(); });
+  LISTS.forEach(function(k){ data[k] = f.elements[k].value.split(/\r?\n/).map(function(s){ return s.replace(/^[\s■◆•\-]+/, '').trim(); }).filter(Boolean); });
+  data.aliases = f.elements.aliases.value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+  data.health = f.elements.health.value.split(/\r?\n/).map(function(line){
+    var p = line.split('|'); return { k: (p.length > 1 ? p[0] : '').trim(), d: (p.length > 1 ? p.slice(1).join('|') : p[0]).trim() };
+  }).filter(function(h){ return h.k || h.d; });
+  data.health.forEach(function(h, i){ var b = (formBase.health || [])[i]; if (b && b.img) h.img = b.img; });
+  data.legal = {}; document.querySelectorAll('#legalBox input:checked').forEach(function(el){ data.legal[el.value] = true; });
+  data.ppe_flags = {}; document.querySelectorAll('#ppeBox input:checked').forEach(function(el){ data.ppe_flags[el.value] = true; });
+  data.ghs = []; document.querySelectorAll('#ghsBox input:checked').forEach(function(el){ data.ghs.push(el.value); });
+  data.components = Array.prototype.map.call($('compRows').rows, function(tr){
+    var c = {}; tr.querySelectorAll('[data-c]').forEach(function(el){ c[el.dataset.c] = el.value.trim(); }); return c;
+  }).filter(function(c){ return c.name || c.cas || c.content; });
+  data.lots = Array.prototype.map.call($('lotRows').rows, function(tr){
+    var l = {}; tr.querySelectorAll('[data-l]').forEach(function(el){ l[el.dataset.l] = el.value.trim(); });
+    l.disposed = !!l.disposed_date || tr.dataset.disposed === '1';
+    return l;
+  }).filter(function(l){ return l.stock || l.made_date || l.doe || l.basis || l.disposed_date || l.note; });
+  var out = Object.assign(clone(formBase), data);
+  if (!formBase.ghs_img) delete out.ghs_img;
+  return out;
 }
 
 function submitForm(){
-  var f = $('form'), data = { ghs: [] };
-  Array.prototype.forEach.call(f.elements, function(el){
-    if (el.type === 'checkbox'){ if (el.checked) data.ghs.push(el.value); return; }
-    if (!el.name) return;
-    var v = el.value.trim();
-    if (el.hasAttribute('data-list')) v = v ? v.split(/\r?\n/).map(function(s){ return s.replace(/^[\s■◆•\-]+/, '').trim(); }).filter(Boolean) : [];
-    data[el.name] = v;
-  });
-  data.health = data.health ? data.health.split(/\r?\n/).map(function(line){
-    var p = line.split('|'); return { k: (p.length > 1 ? p[0] : '').trim(), d: (p.length > 1 ? p.slice(1).join('|') : p[0]).trim() };
-  }).filter(function(h){ return h.k || h.d; }) : [];
-  data.health.forEach(function(h, i){ var b = (formBase.health || [])[i]; if (b && b.img) h.img = b.img; });
-  data = Object.assign(JSON.parse(JSON.stringify(formBase)), data);
-  data.aliases = data.aliases ? data.aliases.split(',').map(function(s){ return s.trim(); }).filter(Boolean) : [];
-  if (data.un_no && /^\d{4}$/.test(data.un_no)) data.un_no = 'UN' + data.un_no;
+  var data = readForm();
   var errs = C.validateRecord(data);
-  if (errs.length){ $('formErr').innerHTML = errs.map(esc).join('<br>'); return; }
+  if (data.code && records.some(function(r){ return r.code === data.code && r.id !== editingId; })) errs.push('관리번호 ' + data.code + '가 이미 있습니다.');
+  if (errs.length){ $('formErr').innerHTML = errs.map(esc).join('<br>'); $('modal').querySelector('.body').scrollTop = 0; return; }
   if (editingId){
     var i = records.findIndex(function(x){ return x.id === editingId; });
     data.id = editingId; data.created = records[i].created; data.updated = today();
     records[i] = data;
-  } else {
-    data.id = uid(); data.created = today();
-    records.push(data);
-  }
+  } else { data.id = uid(); data.created = today(); records.push(data); }
   var printAfter = pendingPrint, savedId = data.id;
   if (save()){ closeForm(); render(); if (printAfter) setTimeout(function(){ printChemi(savedId, printAfter); }, 50); }
 }
 
-// ---- 공단 CHEM-i PDF 불러오기 ----
+function removeCurrent(){
+  var r = byId(editingId);
+  if (!r || !confirm('[' + r.product + '] 제품을 삭제합니다. 입고분 기록도 함께 지워지며 되돌릴 수 없습니다. 계속할까요?')) return;
+  records = records.filter(function(x){ return x.id !== editingId; });
+  if (save()){ closeForm(); render(); }
+}
+
+// ---- 공단 CHEM-i PDF 불러오기 → 관리대장 제품에 저장 ----
 async function importPdfs(files){
   if (!files || !files.length) return;
-  if (!window.pdfjsLib || !window.ChemiPdf){ alert('PDF 읽기 모듈(lib 폴더)이 없습니다. msds_manager 폴더 전체를 내려받았는지 확인하세요.'); return; }
+  if (!window.pdfjsLib || !window.ChemiPdf){ alert('PDF 읽기 모듈(lib 폴더)이 없습니다.'); return; }
   var parsed = {}, modes = [];
   try {
     for (var i = 0; i < files.length; i++){
@@ -354,22 +426,44 @@ async function importPdfs(files){
       parsed = ChemiPdf.mergeRecord(parsed, res.record); modes.push(res.mode);
     }
   } catch(e){ alert('PDF를 읽지 못했습니다: ' + e.message); return; }
-  var existing = records.filter(function(r){ return r.cas_no && C.norm(r.cas_no) === C.norm(parsed.cas_no); })[0];
-  var rec = ChemiPdf.mergeRecord(existing || {}, parsed);
-  if (!existing){ rec.name_kr = parsed.name_kr; }
+  var cas = C.norm(parsed.cas_no);
+  var hits = records.filter(function(r){ return C.casList(r).indexOf(cas) >= 0; });
+  var existing = hits[0];
+  var rec = ChemiPdf.mergeRecord(existing ? clone(existing) : { code: C.nextCode(records), product: parsed.name_kr, components: [{ name: parsed.name_kr, cas: parsed.cas_no, content: '' }], lots: [] }, parsed);
+  var flags = C.flagsFromKosha(rec); rec.legal = flags.legal; rec.ppe_flags = flags.ppe_flags;
   var label = { worker: '근로자용', admin: '관리자용' };
   var note = '<b>공단 PDF에서 읽은 내용입니다 (' + modes.map(function(m){ return label[m]; }).join(' + ') + ').</b><br>' +
-    (existing ? '같은 CAS 번호(' + C.norm(parsed.cas_no) + ')로 등록된 [' + existing.name_kr + '] 항목에 덮어씁니다. ' : '새 항목으로 등록합니다. ') +
-    '내용을 확인하고 <b>공단 자료 개정일</b>(검색결과 화면의 개정일)을 입력한 뒤 저장하세요.' + (modes.length === 1 ? ' 저장하면 바로 ' + label[modes[0]] + ' 1장 출력 창이 열립니다.' : '');
+    (existing ? 'CAS ' + esc(cas) + ' 성분이 있는 [' + esc(existing.code + ' ' + existing.product) + '] 제품의 공단 PDF 항목에 저장합니다.' + (hits.length > 1 ? ' (같은 CAS 제품 ' + hits.length + '건 중 첫 번째)' : '') + ' '
+      : '관리대장에 같은 CAS 제품이 없어 새 제품으로 등록합니다. 관리번호·사용처·제조사 등 기본 정보를 채워 주세요. ') +
+    '물질종류·보호구 ●는 규제현황·보호구로 자동 표시했습니다. <b>공단 자료 개정일</b>을 입력하고 저장하세요.' + (modes.length === 1 ? ' 저장하면 바로 ' + label[modes[0]] + ' 출력 창이 열립니다.' : '');
   openForm(existing ? existing.id : null, rec, note);
   pendingPrint = modes.length === 1 ? modes[0] : null;
 }
 
-function removeCurrent(){
-  var r = records.filter(function(x){ return x.id === editingId; })[0];
-  if (!r || !confirm('[' + r.name_kr + '] 항목을 삭제합니다. 되돌릴 수 없습니다. 계속할까요?')) return;
-  records = records.filter(function(x){ return x.id !== editingId; });
-  if (save()){ closeForm(); render(); }
+// ---- 기존 엑셀 대장 불러오기 ----
+async function importXlsx(files){
+  if (!files || !files.length) return;
+  if (!window.XLSX){ alert('엑셀 읽기 모듈(lib 폴더)이 없습니다.'); return; }
+  var sheets = [];
+  try {
+    for (var i = 0; i < files.length; i++){
+      var wb = XLSX.read(await files[i].arrayBuffer(), { type: 'array', cellDates: true });
+      wb.SheetNames.forEach(function(n){ sheets.push({ name: files[i].name + ' / ' + n, rows: XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' }) }); });
+    }
+    var res = RegisterImport.importRegisters(records, sheets), rp = res.report;
+    var sum = 'MSDS 관리대장: 신규 ' + rp.msdsAdded + '건, 갱신 ' + rp.msdsUpdated + '건\n시유효성 자재: 입고분 ' + rp.lotsAdded + '건 반영, 기존 제품에 연결 ' + rp.linked.length + '건, MSDS 대장에 없어 새로 등록 ' + rp.created.length + '건' +
+      (rp.ambiguous.length ? '\n확인 필요(여러 제품 후보): ' + rp.ambiguous.join(', ') : '') + '\n\n저장할까요?';
+    if (!rp.msdsAdded && !rp.msdsUpdated && !rp.lotsAdded && !rp.created.length){ alert('불러올 내용을 찾지 못했습니다. MSDS 관리대장 또는 시유효성 자재 관리대장 엑셀인지 확인하세요.'); return; }
+    if (!confirm(sum)) return;
+    records = res.records.map(C.migrate);
+    if (save()){
+      statusFilter = rp.created.length ? 'missing' : '';
+      render();
+      notice('<b>엑셀 대장을 불러왔습니다.</b> ' + esc(sum.replace('\n\n저장할까요?', '')).replace(/\n/g, '<br>') +
+        (rp.created.length ? '<br>시유효성 자재 중 MSDS 대장에 없던 ' + rp.created.length + '건을 <b>MSDS 미확보</b>로 등록했습니다. 아래 목록에서 MSDS 자료를 채워 주세요.' : '') +
+        (rp.linked.length ? '<br>연결: ' + esc(rp.linked.join(', ')) : ''));
+    }
+  } catch(e){ alert('엑셀을 읽지 못했습니다: ' + e.message); }
 }
 
 // ---- 내보내기 / 백업 ----
@@ -380,7 +474,7 @@ function download(name, text, type){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 function exportCsv(){ download('MSDS_관리대장_' + today() + '.csv', C.toCsv(visible(), today(), CFG), 'text/csv;charset=utf-8'); }
-function backup(){ download('MSDS_백업_' + today() + '.json', JSON.stringify({app:'INCERA-MSDS', version:1, exported:today(), records:records}, null, 2), 'application/json'); }
+function backup(){ download('MSDS_백업_' + today() + '.json', JSON.stringify({app:'INCERA-MSDS', version:2, exported:today(), records:records}, null, 2), 'application/json'); }
 function restore(file){
   if (!file) return;
   var rd = new FileReader();
@@ -395,39 +489,18 @@ function restore(file){
   rd.readAsText(file, 'utf-8');
 }
 function loadSamples(){
-  var have = records.some(function(r){ return String(r.id).indexOf('sample-') === 0; });
-  if (have){ alert('샘플 데이터가 이미 들어 있습니다.'); return; }
+  if (records.some(function(r){ return String(r.id).indexOf('sample-') === 0; })){ alert('샘플 데이터가 이미 들어 있습니다.'); return; }
   if (!confirm('가상 샘플 ' + MSDS_SAMPLE_DATA.length + '건을 추가합니다. (실업무 전에는 삭제하세요)')) return;
-  records = records.concat(JSON.parse(JSON.stringify(MSDS_SAMPLE_DATA)));
+  records = records.concat(clone(MSDS_SAMPLE_DATA).map(C.migrate));
   if (save()) render();
 }
 
-// ---- 출력 ----
-function printHtml(html, landscape, marginMm){
-  $('printArea').innerHTML = '<style>@page{size:A4 ' + (landscape ? 'landscape' : 'portrait') + ';margin:' + (marginMm || 12) + 'mm}</style>' + html;
-  window.print();
-}
-function signBox(){
-  return '<table class="sign"><tr><th>작성</th><th>검토</th><th>승인</th></tr><tr><td></td><td></td><td></td></tr></table>';
-}
-function printList(){
-  var list = visible(), s = C.summarize(list, today(), CFG);
-  var rows = list.map(function(r, i){
-    var d = C.dueStatus(r, today(), CFG);
-    return '<tr><td style="text-align:center">' + (i+1) + '</td><td>' + esc(r.name_kr) + '<br>' + esc(r.name_en) + '</td><td>' + esc(r.cas_no) + '</td><td>' + esc(r.un_no) +
-      '</td><td>' + esc(r.supplier) + '</td><td>' + esc(r.location) + '</td><td>' + esc(r.hazard) + '</td><td>' + esc(r.revision_date) + '</td><td>' + esc(r.last_check) +
-      '</td><td>' + esc(d.due) + '</td><td>' + C.STATUS_LABEL[d.status] + '</td></tr>';
-  }).join('');
-  printHtml('<div class="report page">' + signBox() + '<h2 style="clear:none">MSDS 관리대장</h2>' +
-    '<div class="meta" style="clear:both"><span>출력일 ' + today() + '</span><span>확인 주기 ' + CFG.reviewCycleDays + '일</span></div>' +
-    '<p class="sum">전체 ' + s.total + '건 · 기한 경과 ' + s.overdue + '건 · ' + CFG.warnDays + '일 이내 ' + s.soon + '건 · 확인일 미입력 ' + s.unchecked + '건</p>' +
-    '<table><colgroup><col style="width:4%"><col style="width:14%"><col style="width:9%"><col style="width:7%"><col style="width:10%"><col style="width:9%"><col style="width:17%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:6%"></colgroup>' +
-    '<thead><tr><th>No</th><th>제품명</th><th>CAS</th><th>UN</th><th>공급처</th><th>사용장소</th><th>유해성·경고표지</th><th>개정일</th><th>확인일</th><th>다음 기한</th><th>상태</th></tr></thead><tbody>' +
-    (rows || '<tr><td colspan="11" style="text-align:center">대상 없음</td></tr>') + '</tbody></table>' +
-    '<p class="foot-note">근거: 산업안전보건법 제110조~제114조 (물질안전보건자료의 작성·제출, 게시 및 교육)</p></div>', true);
-}
+// ---- 공단 양식 출력 (관리대장에서 공단 PDF 항목만 추출) ----
 function printChemi(id, mode){
-  var r = records.filter(function(x){ return x.id === id; })[0]; if (!r) return;
+  var r = byId(id); if (!r) return;
+  var miss = ChemiReport.missingFields(r, mode);
+  if (miss.length && !confirm('[' + r.product + '] 공단 PDF 항목 중 비어 있는 칸이 있습니다:\n' + miss.join(', ') +
+      '\n\n[공단 PDF 불러오기]로 채우면 공단 양식이 완성됩니다. 그래도 지금 내용으로 출력할까요?')) return;
   var html = ChemiReport.buildChemi(r, mode, { printed: today(), logoSrc: LOGO, logoOk: logoOk, team: CFG.teamName || '정보보안팀' });
   $('printArea').innerHTML = '<style>@page{size:A4 portrait;margin:7mm}</style>' + html;
   fitOnePage($('printArea').querySelector('.chemi'));
@@ -447,14 +520,28 @@ var LOGO = CFG.logoFile || 'logo.png', logoOk = false;
 (function(){ var im = new Image(); im.onload = function(){ logoOk = true; }; im.src = LOGO; })();
 
 // ---- 이벤트 ----
+$('legalBox').innerHTML = C.LEGAL.map(function(x){ return '<label><input type="checkbox" value="' + x[0] + '">' + x[1] + '</label>'; }).join('');
+$('ppeBox').innerHTML = C.PPE.map(function(x){ return '<label><input type="checkbox" value="' + x[0] + '">' + x[1] + '</label>'; }).join('');
+$('ghsBox').innerHTML = Object.keys(ChemiReport.GHS).map(function(c){ return '<label><input type="checkbox" value="' + c + '">' + c + ' ' + ChemiReport.GHS[c] + '</label>'; }).join('');
 $('q').addEventListener('input', render);
 $('field').addEventListener('change', render);
-$('clearBtn').onclick = function(){ $('q').value = ''; $('field').value = 'all'; statusFilter = ''; render(); };
+$('clearBtn').onclick = function(){ $('q').value = ''; $('field').value = 'all'; statusFilter = ''; notice(''); render(); };
 $('cards').onclick = function(e){ var b = e.target.closest('.card'); if (!b) return; statusFilter = statusFilter === b.dataset.f ? '' : b.dataset.f; render(); };
 $('rows').onclick = function(e){
   var b = e.target.closest('button'); if (!b) return;
   if (b.dataset.edit) openForm(b.dataset.edit);
   if (b.dataset.chemi) printChemi(b.dataset.id, b.dataset.chemi);
+};
+$('form').onclick = function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.add === 'comp') $('compRows').insertAdjacentHTML('beforeend', compRow());
+  if (b.dataset.add === 'lot') $('lotRows').insertAdjacentHTML('beforeend', lotRow());
+  if (b.hasAttribute('data-del')) b.closest('tr').remove();
+};
+$('autoFlags').onclick = function(){
+  var r = readForm(), f = C.flagsFromKosha(r);
+  document.querySelectorAll('#legalBox input').forEach(function(el){ el.checked = !!f.legal[el.value]; });
+  document.querySelectorAll('#ppeBox input').forEach(function(el){ el.checked = !!f.ppe_flags[el.value]; });
 };
 $('addBtn').onclick = function(){ openForm(); };
 $('saveBtn').onclick = submitForm;
@@ -466,13 +553,13 @@ $('backupBtn').onclick = backup;
 $('restoreFile').onchange = function(){ restore(this.files[0]); this.value = ''; };
 $('sampleBtn').onclick = loadSamples;
 $('pdfFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importPdfs(f); };
+$('xlsFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importXlsx(f); };
 $('ghsImgDel').onclick = function(){ delete formBase.ghs_img; showImgs(); };
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
-$('printListBtn').onclick = printList;
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeForm(); });
 
-$('ghsBox').innerHTML = Object.keys(ChemiReport.GHS).map(function(c){ return '<label><input type="checkbox" value="' + c + '">' + c + ' ' + ChemiReport.GHS[c] + '</label>'; }).join('');
-$('modeLabel').textContent = CFG.serverUrl ? '서버 주소 설정됨 · 현재는 로컬 저장' : '로컬 저장 모드 (서버 미연결)';
+$('modeLabel').textContent = '로컬 저장 모드 (서버 미연결)';
+if (records.length && records.some(function(r){ return r._v !== 2; })){ records.forEach(function(r){ r._v = 2; }); save(); }
 render();
 })();
 </script>
