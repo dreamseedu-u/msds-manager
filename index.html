@@ -120,7 +120,7 @@ details.chemi-in .form{margin-top:4px}
 <body>
 <header>
   <div><h1>MSDS 관리대장 <small>INCERA 안전보건 · 시유효성 자재 통합</small></h1></div>
-  <span><span class="mode" id="modeLabel">로컬 저장 모드</span> <span class="mode">버전 20261202-4</span></span>
+  <span><span class="mode" id="modeLabel">로컬 저장 모드</span> <span class="mode">버전 20261202-5</span></span>
 </header>
 
 <main>
@@ -146,7 +146,7 @@ details.chemi-in .form{margin-top:4px}
     </div>
     <p class="err" id="searchErr"></p>
     <div class="wrap"><table>
-      <thead><tr><th style="width:34px"><input type="checkbox" id="selAll" title="보이는 목록 전체 선택"></th><th>상태</th><th>관리번호(ERP)</th><th>제품명</th><th>사용처 / 용도</th><th>구성성분 (CAS)</th><th>물질종류</th><th>보호구</th><th>유효기간 (사용 중)</th><th>MSDS 제·개정 / 확인 기한</th><th>공단 양식 출력</th></tr></thead>
+      <thead><tr><th style="width:34px"><input type="checkbox" id="selAll" title="보이는 목록 전체 선택"></th><th>관리번호(ERP)</th><th>제품명</th><th>사용처 / 용도</th><th>구성성분 (CAS)</th><th>물질종류</th><th>보호구</th><th>유효기간 (사용 중)</th><th>MSDS 제·개정 / 확인 기한</th><th>공단 양식 출력</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="hint">데이터는 이 PC의 브라우저에만 저장됩니다. 브라우저 기록 삭제 시 지워질 수 있으니 <b>백업</b>을 주기적으로 받아 두세요.</p>
@@ -239,15 +239,15 @@ window.onerror = function(msg, src, line){
   if (n){ n.className = 'notice err-box'; n.innerHTML = '<b>프로그램을 불러오는 중 오류가 났습니다.</b> 키보드의 <b>Ctrl + F5</b>(맥: Cmd + Shift + R)로 새로고침해 주세요. 계속되면 이 문구를 캡처해 알려 주세요.<br><span class="hint">' + String(msg).replace(/[<>&]/g, '') + ' (' + String(src || '').split('/').pop() + ':' + line + ')</span>'; }
 };
 </script>
-<script src="msds-core.js?v=20261202-4"></script>
-<script src="chemi-report.js?v=20261202-4"></script>
-<script src="register-import.js?v=20261202-4"></script>
-<script src="lib/pdf.min.js?v=20261202-4"></script>
-<script src="lib/pdf.worker.min.js?v=20261202-4"></script>
-<script src="lib/xlsx.full.min.js?v=20261202-4"></script>
-<script src="chemi-pdf.js?v=20261202-4"></script>
-<script src="sample-data.js?v=20261202-4"></script>
-<script src="config.example.js?v=20261202-4"></script>
+<script src="msds-core.js?v=20261202-5"></script>
+<script src="chemi-report.js?v=20261202-5"></script>
+<script src="register-import.js?v=20261202-5"></script>
+<script src="lib/pdf.min.js?v=20261202-5"></script>
+<script src="lib/pdf.worker.min.js?v=20261202-5"></script>
+<script src="lib/xlsx.full.min.js?v=20261202-5"></script>
+<script src="chemi-pdf.js?v=20261202-5"></script>
+<script src="sample-data.js?v=20261202-5"></script>
+<script src="config.example.js?v=20261202-5"></script>
 <script>
 // config.js 가 있으면 그 값으로 덮어씀 (없으면 견본 기본값 사용)
 document.write('<script src="config.js" onerror="void 0"><\/script>');
@@ -319,7 +319,7 @@ function render(){
     var shelf = sh.status === 'none' ? '<span class="muted">-</span>' : '<span class="pill ' + sh.status + '">' + C.SHELF_LABEL[sh.status] + '</span>' +
       (sh.active ? '<br><span class="muted">' + sh.active + '건' + (nearest ? ' · 가장 빠른 ' + esc(nearest) : '') + '</span>' : '');
     var chemiOk = ChemiReport.missingFields(r, 'worker').length < 5;
-    return '<tr><td><input type="checkbox" data-sel="' + esc(r.id) + '"' + (selected[r.id] ? ' checked' : '') + '></td><td>' + (miss ? '<span class="pill missing">MSDS 미확보</span>' : '<span class="pill ' + d.status + '">' + C.STATUS_LABEL[d.status] + '</span>') + '</td>' +
+    return '<tr><td><input type="checkbox" data-sel="' + esc(r.id) + '"' + (selected[r.id] ? ' checked' : '') + '></td>' +
       '<td>' + esc(r.code) + '</td>' +
       '<td><b>' + esc(r.product) + '</b>' + (sub(r) ? '<br><span class="muted">' + esc(sub(r)) + '</span>' : '') +
         (r.manufacturer ? '<br><span class="muted">' + esc(r.manufacturer) + '</span>' : '') + '</td>' +
@@ -330,7 +330,7 @@ function render(){
         '<button class="btn small" data-chemi="worker" data-id="' + esc(r.id) + '"' + (chemiOk ? '' : ' title="공단 PDF 항목이 비어 있습니다"') + '>근로자용</button> ' +
         '<button class="btn small" data-chemi="admin" data-id="' + esc(r.id) + '">관리자용</button>' +
         (chemiOk ? '' : '<br><span class="hint">공단 PDF 필요</span>') + '</td></tr>';
-  }).join('') : '<tr><td colspan="11" class="empty">' + (records.length ? '검색 결과가 없습니다.' : '등록된 제품이 없습니다. [엑셀 대장 불러오기], [공단 PDF 불러오기] 또는 [+ 신규 등록]으로 시작하세요.') + '</td></tr>';
+  }).join('') : '<tr><td colspan="10" class="empty">' + (records.length ? '검색 결과가 없습니다.' : '등록된 제품이 없습니다. [엑셀 대장 불러오기], [공단 PDF 불러오기] 또는 [+ 신규 등록]으로 시작하세요.') + '</td></tr>';
 }
 
 // ---- 등록·수정 화면 ----
@@ -609,7 +609,7 @@ $('sampleBtn').onclick = loadSamples;
 $('pdfFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importPdfs(f); };
 $('xlsFile').onchange = function(){ var f = Array.prototype.slice.call(this.files); this.value = ''; importXlsx(f); };
 $('ghsImgDel').onclick = function(){ delete formBase.ghs_img; showImgs(); };
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js?v=20261202-4';
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js?v=20261202-5';
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeForm(); });
 
 $('modeLabel').textContent = '로컬 저장 모드 (서버 미연결)';
