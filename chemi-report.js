@@ -59,13 +59,14 @@
     var legal = r.legal || {}, pf = r.ppe_flags || {};
     var regList = Object.keys(LEGAL_TEXT).filter(function (k) { return legal[k]; }).map(function (k) { return LEGAL_TEXT[k]; });
     var ppeList = PPE_TEXT.filter(function (x) { return pf[x[0]]; }).map(function (x) { return x[1]; });
-    var hasLegal = Object.keys(legal).length > 0;
+    var hasLegal = Object.keys(legal).length > 0 || Object.keys(pf).length > 0;
     return Object.assign({}, r, {
       name_kr: r.name_kr || r.product, name_en: r.name_en || (r.model && r.model !== r.product ? r.model : ''),
-      cas_no: r.cas_no || main.cas || '',
+      cas_no: main.cas || r.cas_no || '',
       aliases: list(r.aliases).length ? r.aliases : comps.map(function (c) { return c.name; }).filter(function (n) { return n && n !== (r.name_kr || r.product); }),
-      reg_osh: r.reg_osh || (regList.length ? regList.join(', ') : (hasLegal ? '해당없음' : '')),
-      ppe: r.ppe || ppeList.join(', ')
+      // 관리대장 물질종류·보호구 ●가 기준 (●가 하나도 없을 때만 예전 문구 사용)
+      reg_osh: regList.length ? regList.join(', ') : (r.reg_osh || (hasLegal ? '해당없음' : '')),
+      ppe: ppeList.length ? ppeList.join(', ') : (r.ppe || '')
     });
   }
 

@@ -25,7 +25,8 @@ for (const mode of ['worker', 'admin']) {
     ipa.handling_short.concat(ipa.storage_short).forEach(x => has(html, x, '근로자 취급·저장'));
   } else {
     ipa.handling.concat(ipa.storage, ipa.fire).forEach(x => has(html, x, '관리자 취급·저장·화재'));
-    ['reg_osh', 'reg_chem', 'reg_dang'].forEach(k => has(html, ipa[k], '관리자 규제현황'));
+    ipa.reg_osh.split(/\s*,\s*/).forEach(x => has(html, x, '관리자 규제현황(산업안전보건법)'));
+    ['reg_chem', 'reg_dang'].forEach(k => has(html, ipa[k], '관리자 규제현황'));
   }
   console.log('통과', mode, '모든 안전정보 포함');
 }
